@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Live Sa7ar 💖</title>
+
+<style>
+body {
+    font-family: Arial;
+    background:#111;
+    color:white;
+    text-align:center;
+}
+
+h1 {
+    margin-top:20px;
+}
+
+.msg {
+    background:#222;
+    margin:10px auto;
+    padding:12px;
+    width:80%;
+    border-left:4px solid #ff4d6d;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>💖 Sa7ar Live Answers</h1>
+<div id="box"></div>
+
+<script>
+
+let lastCount = 0;
+
+// 🔔 Ask permission for notifications
+if ("Notification" in window && Notification.permission !== "granted") {
+    Notification.requestPermission();
+}
+
+function checkAnswers(){
+    let data = JSON.parse(localStorage.getItem("loveAnswers") || "[]");
+
+    if(data.length > lastCount){
+
+        for(let i = lastCount; i < data.length; i++){
+
+            // show on page
+            let div = document.createElement("div");
+            div.className = "msg";
+            div.innerText = "💖 " + data[i];
+            document.getElementById("box").prepend(div);
+
+            // 🔔 real browser notification
+            if(Notification.permission === "granted"){
+                new Notification("💖 Sa7ar answered", {
+                    body: data[i]
+                });
+            }
+        }
+
+        lastCount = data.length;
+    }
+}
+
+// auto refresh (live effect)
+setInterval(checkAnswers, 2000);
+checkAnswers();
+
+</script>
+
+</body>
+</html>
